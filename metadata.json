@@ -1,0 +1,16 @@
+{
+  "name": "BITHUTNFT | Futuristic AI NFT Marketplace Gallery",
+  "description": "BITHUTNFT is a premium dark neon Web3 NFT marketplace gallery with AI-powered discovery, trending collections, creator tools, and a futuristic trading experience.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "Web3 Integration",
+    "NFT Marketplace",
+    "Staking Rewards",
+    "MLM Referral System",
+    "Admin Dashboard"
+  ]
+}

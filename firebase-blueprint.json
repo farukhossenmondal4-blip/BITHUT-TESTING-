@@ -1,0 +1,109 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Core user profile data and MLM identity",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "fullName": { "type": "string" },
+        "walletAddress": { "type": "string" },
+        "referralCode": { "type": "string" },
+        "referrerId": { "type": "string" },
+        "sponsorId": { "type": "string" },
+        "binaryParentId": { "type": "string" },
+        "binaryPosition": { "type": "string", "enum": ["left", "right"] },
+        "leftId": { "type": "string" },
+        "rightId": { "type": "string" },
+        "leftCount": { "type": "number" },
+        "rightCount": { "type": "number" },
+        "leftPoints": { "type": "number" },
+        "rightPoints": { "type": "number" },
+        "directsCount": { "type": "number" },
+        "walletBalance": { "type": "number" },
+        "totalEarnings": { "type": "number" },
+        "vipLevel": { "type": "integer", "enum": [1, 2, 3, 4, 5, 6] },
+        "totalVolume": { "type": "number" },
+        "kycStatus": { "type": "string", "enum": ["none", "pending", "verified", "rejected"] },
+        "isVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "referralCode"]
+    },
+    "NFT": {
+      "title": "Non-Fungible Token",
+      "description": "Marketplace NFT metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "price": { "type": "number" },
+        "ownerId": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "rarity": { "type": "string", "enum": ["common", "rare", "epic", "legendary"] },
+        "isStaked": { "type": "boolean" },
+        "collection": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "price", "ownerId"]
+    },
+    "Transaction": {
+      "title": "Financial Transaction",
+      "description": "Deposit, withdrawal, and transfer records",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "fromUser": { "type": "string" },
+        "fromUserName": { "type": "string" },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal", "transfer", "referral_bonus", "staking_reward"] },
+        "subtype": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "level": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "success", "failed", "completed"] },
+        "txHash": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amount"]
+    },
+    "StakingPosition": {
+      "title": "Staking Record",
+      "description": "Active NFT staking details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "nftId": { "type": "string" },
+        "poolId": { "type": "string" },
+        "stakedAt": { "type": "string", "format": "date-time" },
+        "endsAt": { "type": "string", "format": "date-time" },
+        "rewardRate": { "type": "number" },
+        "accumulatedRewards": { "type": "number" }
+      },
+      "required": ["id", "userId", "nftId", "stakedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents"
+    },
+    "/nfts/{nftId}": {
+      "schema": "NFT",
+      "description": "Marketplace items"
+    },
+    "/transactions/{txId}": {
+      "schema": "Transaction",
+      "description": "Global transaction logs"
+    },
+    "/staking/{posId}": {
+      "schema": "StakingPosition",
+      "description": "Active staking records"
+    }
+  }
+}
